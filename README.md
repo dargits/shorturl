@@ -1,17 +1,13 @@
-<div align="center">
+# 🔗 URL Shortener API
 
-<h1>🔗 URL Shortener API</h1>
+> API rút gọn link được xây dựng bằng Spring Boot 3 — tích hợp JWT Authentication, phân quyền theo role, theo dõi lượt click và custom alias.
 
-<p>API rút gọn link được xây dựng bằng Spring Boot 3 — tích hợp JWT Authentication, phân quyền theo role, theo dõi lượt click và custom alias.</p>
-
-[![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)](https://openjdk.org/projects/jdk/17/)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2-brightgreen?style=flat-square&logo=springboot)](https://spring.io/projects/spring-boot)
-[![Spring Security](https://img.shields.io/badge/Spring_Security-6-brightgreen?style=flat-square&logo=springsecurity)](https://spring.io/projects/spring-security)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=flat-square&logo=mysql)](https://www.mysql.com/)
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker)](https://www.docker.com/)
-[![Swagger](https://img.shields.io/badge/Swagger-OpenAPI_3-85EA2D?style=flat-square&logo=swagger)](http://localhost:8080/swagger-ui.html)
-
-</div>
+![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2-brightgreen?style=flat-square&logo=springboot)
+![Spring Security](https://img.shields.io/badge/Spring_Security-6-brightgreen?style=flat-square&logo=springsecurity)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=flat-square&logo=mysql)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker)
+![Swagger](https://img.shields.io/badge/Swagger-OpenAPI_3-85EA2D?style=flat-square&logo=swagger)
 
 ---
 
@@ -36,10 +32,10 @@
 
 **URL Shortener API** là một dịch vụ backend cho phép người dùng rút gọn đường dẫn dài, đặt ngày hết hạn, tạo alias tùy chỉnh và theo dõi thống kê lượt click — tất cả được bảo mật bằng JWT và phân quyền theo role.
 
-Dự án được xây dựng với mục tiêu thể hiện các kỹ năng Spring Boot thực tế bao gồm: JWT Security, thiết kế database, xử lý bất đồng bộ với `@Async`, và thiết kế REST API chuẩn.
+Dự án được xây dựng nhằm thể hiện các kỹ năng Spring Boot thực tế: JWT Security, thiết kế database, xử lý bất đồng bộ với `@Async`, và thiết kế REST API chuẩn.
 
-> 🌐 **Live Demo:** `https://url-shortener.up.railway.app`
-> 📄 **Swagger UI:** `https://url-shortener.up.railway.app/swagger-ui.html`
+- 🌐 **Live Demo:** https://url-shortener.up.railway.app
+- 📄 **Swagger UI:** https://url-shortener.up.railway.app/swagger-ui.html
 
 ---
 
@@ -173,7 +169,7 @@ mysql -u root -p url_shortener < database/schema.sql
 cp src/main/resources/application.yml.example src/main/resources/application.yml
 ```
 
-Chỉnh sửa `application.yml` với thông tin database và JWT secret của bạn.
+Chỉnh sửa `application.yml` với thông tin database và JWT secret của bạn (xem phần [Biến môi trường](#-biến-môi-trường)).
 
 ### 4. Chạy ứng dụng
 
@@ -181,8 +177,8 @@ Chỉnh sửa `application.yml` với thông tin database và JWT secret của b
 ./mvnw spring-boot:run
 ```
 
-- API: `http://localhost:8080`
-- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- API: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui.html
 
 ---
 
@@ -315,7 +311,7 @@ expires_at               clicked_at
 created_at
 ```
 
-> Xem đầy đủ tại: [`database/schema.sql`](database/schema.sql)
+> Xem SQL đầy đủ tại: [database/schema.sql](database/schema.sql)
 
 ---
 
@@ -323,13 +319,11 @@ created_at
 
 ```yaml
 # application.yml
-
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/url_shortener
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-
   jpa:
     hibernate:
       ddl-auto: validate
@@ -404,7 +398,7 @@ volumes:
 # Chạy toàn bộ test
 ./mvnw test
 
-# Chạy một class test cụ thể
+# Chạy một class cụ thể
 ./mvnw test -Dtest=UrlServiceTest
 
 # Sinh báo cáo coverage (JaCoCo)
@@ -412,9 +406,7 @@ volumes:
 # Xem tại: target/site/jacoco/index.html
 ```
 
-Mục tiêu coverage:
-
-| Tầng       | Coverage             |
+| Tầng       | Mục tiêu coverage    |
 | ---------- | -------------------- |
 | Service    | > 80%                |
 | Repository | Các query quan trọng |
@@ -460,11 +452,3 @@ src/
 ## 📄 Giấy phép
 
 Dự án được phân phối dưới giấy phép [MIT](LICENSE).
-
----
-
-<div align="center">
-  <p>Được xây dựng với ☕ Java và 💚 Spring Boot</p>
-</div>
-#   s h o r t u r l  
- 
